@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="以三维真实星图为主页的个人简介：十二个图标，对应十二个关于我的窗口。" />
+  <title>个人主页 · 星图</title>
+  <link rel="stylesheet" href="css/style.css" >
+</head>
+<body>
+  <!-- 三维星图：拖拽旋转、滚轮缩放、点击图标 -->
+  <canvas id="sky" tabindex="0" aria-label="三维星图。方向键旋转，加减号缩放，点击图标查看简介。"></canvas>
+
+  <!-- 左上角：个人信息 -->
+  <header class="site-header">
+    <div class="avatar" id="avatar" aria-hidden="true"></div>
+    <div class="who">
+      <h1 id="profile-name"></h1>
+      <p class="title" id="profile-title"></p>
+      <p class="tagline" id="profile-tagline"></p>
+    </div>
+  </header>
+
+  <!-- 右上角：视角控制 -->
+  <div class="controls">
+    <button type="button" id="btn-reset">重置视角</button>
+    <button type="button" id="btn-rotate" aria-pressed="true">自动旋转：开</button>
+  </div>
+
+  <p class="hint">拖拽旋转 · 滚轮缩放 · 点击图标或下方按钮查看简介</p>
+
+  <!-- 底部：十二个图标按钮 -->
+  <nav class="dock" id="dock" aria-label="简介导航"></nav>
+
+  <!-- 简介窗口 -->
+  <aside class="window" id="profile-window" role="dialog" aria-modal="false" aria-labelledby="win-title" aria-hidden="true">
+    <header class="win-head">
+      <div class="win-glyph" id="win-glyph" aria-hidden="true"></div>
+      <div class="win-titles">
+        <h2 id="win-title"></h2>
+      </div>
+      <button type="button" class="win-close" id="win-close" aria-label="关闭简介窗口">&times;</button>
+    </header>
+    <p class="win-summary" id="win-summary"></p>
+    <div class="win-body" id="win-body" tabindex="0"></div>
+    <footer class="win-foot">
+      <button type="button" id="win-prev">&lsaquo; 上一个</button>
+      <span id="win-index"></span>
+      <button type="button" id="win-next">下一个 &rsaquo;</button>
+    </footer>
+  </aside>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+
+  <script src="js/profile-data.js"></script>
+  <script src="js/sky-data.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
